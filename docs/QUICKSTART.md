@@ -1,6 +1,6 @@
 # 新手快速开始
 
-这份指南只保留当前仓库已经支持、并且文档路径稳定的主流程。
+本文演示如何在终端把 Markdown 转成公众号文章。使用 [DeepSeek Harness 插件](DSH.md) 或 [其他 Agent](README.md#agent-支持矩阵) 时，先按对应指南接入。
 
 如果你需要完整安装说明，请先看 [安装指南](INSTALL.md)。
 

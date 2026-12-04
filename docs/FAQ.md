@@ -864,6 +864,18 @@ md2wechat config show --format json
 
 ## Agent 与自动化
 
+### DeepSeek Harness 装了 md2wechat，为什么没有文章面板？
+
+安装 CLI 后，还需在当前 DSH 配置中安装并启用 dsh-md2wechat 插件。检查宿主和网页客户端版本，重启后从文章卡片打开编辑器。见 [DSH 安装与排查](DSH.md)。
+
+### 只想导出 HTML，需要微信公众号凭据吗？
+
+用 DSH 插件导出已审阅的 HTML，只需配置排版服务的 API Key。上传微信素材或保存公众号草稿时才需要微信凭据。见 [DSH 凭据配置](DSH.md#配置凭据)。
+
+### 我的 Agent 应该安装哪个 Skill？
+
+Claude Code、Codex 和 OpenCode 共用通用 Skill，OpenClaw 有专用包。能运行本地命令的其他 Agent 也可直接调用 CLI。见 [Agent 支持矩阵](README.md#agent-支持矩阵)。
+
 ### Q18：Agent 应该先看哪份配置、先跑什么命令？
 
 默认先看：
