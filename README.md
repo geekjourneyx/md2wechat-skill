@@ -7,7 +7,7 @@
 
 **面向 AI Agent 的微信公众号创作与发布 CLI**
 
-把 Markdown 排版成微信公众号文章，制作封面和正文配图，预览确认后导出 HTML 或保存到公众号草稿箱。
+写 Markdown，自动完成公众号排版、封面制作与正文配图，预览确认后保存到公众号草稿箱。
 
 <img src="assets/readme-layout-showcase.webp" alt="md2wechat 排版展示：文章主视觉与高级排版模块示例" width="720" />
 
