@@ -7,11 +7,11 @@
 
 **面向 AI Agent 的微信公众号创作与发布 CLI**
 
-写 Markdown，生成公众号排版，制作封面和文章配图，预览校验后推送草稿箱。
+写 Markdown，自动完成公众号排版、封面制作与正文配图，预览确认后保存到公众号草稿箱。
 
 <img src="assets/readme-layout-showcase.webp" alt="md2wechat 排版展示：文章主视觉与高级排版模块示例" width="720" />
 
-支持 Claude Code、Codex、WorkBuddy、Kimi Work、Hermes Agent、OpenClaw 等 Agent 通过 JSON discovery 稳定调用。
+在 [DeepSeek Harness（DSH）](docs/DSH.md) 中用 dsh-md2wechat 插件边写边预览，或让 Claude Code、Codex、WorkBuddy、OpenClaw 等 Agent 调用 CLI。
 
 [![Go Version](https://img.shields.io/badge/Go-1.26.1+-00ADD8?logo=go)](https://golang.org)
 [![License](https://img.shields.io/badge/license-Source%20Available-orange)](LICENSE)
@@ -19,7 +19,7 @@
 [![Agent Ready](https://img.shields.io/badge/Agent-Ready-00b0aa)](#agent-工作流)
 [![API](https://img.shields.io/badge/API-Professional-blue)](#专业-api)
 
-[排版效果](#排版效果) · [快速开始](#快速开始) · [专业 API](#专业-api) · **[联系我 / 获取 API Key](#联系我)** · [文档](#文档)
+[排版效果](#排版效果) · [快速开始](#快速开始) · [Agent 支持矩阵](docs/README.md#agent-支持矩阵) · [专业 API](#专业-api) · **[联系我 / 获取 API Key](#联系我)** · [文档](#文档)
 
 </div>
 
@@ -78,6 +78,10 @@ md2wechat 把公众号发布流程拆成一组可验证的 CLI 命令：
 ---
 
 ## 快速开始
+
+使用 DeepSeek Harness？请先核对宿主版本，再安装 CLI 和插件。[DSH 接入指南](docs/DSH.md) · [查看插件界面](https://www.md2wechat.cn/dsh)
+
+直接使用 CLI 时，先安装并检查配置。
 
 ```bash
 npm install -g @geekjourneyx/md2wechat@3.9.0
@@ -185,7 +189,7 @@ md2wechat skills read md2wechat --json
 
 文章命令边界固定为：`inspect` 返回结构化 metadata、checks、readiness targets 和 blockers；`preview` 只把成功的 API converter 最终 HTML 原样写入文件；`convert` 执行转换，并且只在用户明确请求时执行 upload/draft 副作用。AI preview 返回 `PREVIEW_ACTION_REQUIRED` 且不创建输出文件，需要 readiness 时使用 `inspect --json`。
 
-这些命令适合 Claude Code、Codex、WorkBuddy、Kimi Work、Hermes Agent、OpenClaw 以及其他能调用本地 CLI 的 Agent 使用。
+Kimi Work、Hermes Agent 等宿主能执行本地命令并读取 JSON 时，也可以按上述流程调用 CLI。各平台的插件、Skill 和安装入口见 [Agent 支持矩阵](docs/README.md#agent-支持矩阵)。
 
 Agent 可以据此判断：
 
@@ -297,6 +301,8 @@ md2wechat layout validate --file article.md --json
 
 | 文档 | 内容 |
 |---|---|
+| [文档首页](docs/README.md) | Agent 支持矩阵与各平台接入指南 |
+| [DeepSeek Harness](docs/DSH.md) | dsh-md2wechat 插件兼容性、安装、预览和草稿确认 |
 | [QUICKSTART](docs/QUICKSTART.md) | 新手主路径 |
 | [USAGE](docs/USAGE.md) | 命令完整说明 |
 | [DISCOVERY](docs/DISCOVERY.md) | Agent discovery 契约 |

@@ -1,20 +1,19 @@
-# 文档索引
+# md2wechat 使用指南
 
-`docs/` 保存仓库的详细文档。根目录只保留核心入口文档：
+用 Markdown 制作微信公众号文章，先选创作工具。直接在终端操作，见 [CLI 快速开始](QUICKSTART.md)。想先看看排版效果，见 [主题样稿](../README.md#排版效果)。
 
-- `README.md`
-- `CHANGELOG.md`
-- `CLAUDE.md`
+## Agent 支持矩阵
 
-## 平台适配层
+| 使用环境 | 接入方式 | 从哪里开始 |
+|---|---|---|
+| DeepSeek Harness（DSH） | dsh-md2wechat 插件 + CLI | [核对版本并打开文章编辑器](DSH.md) |
+| Claude Code、Codex、OpenCode | 通用 Skill + CLI | [查看 Skill](../skills/md2wechat/SKILL.md) · [安装 CLI](INSTALL.md) |
+| WorkBuddy | SkillHub 技能 + CLI | [安装技能并生成第一份预览](WORKBUDDY.md) |
+| OpenClaw | ClawHub 专用 Skill + CLI | [安装与验证](OPENCLAW.md) · [专用包](../platforms/openclaw/md2wechat/SKILL.md) |
+| Obsidian 中的 Claudian | Skill + CLI | [从当前笔记开始](OBSIDIAN.md) |
+| Kimi Work、Hermes Agent 等 | 通用 CLI，需能执行本地命令并读取 JSON | [检查命令能力](DISCOVERY.md) · [Agent 操作手册](AGENT-GUIDE.md) |
 
-仓库里有两条 skill 路径，文档分别按平台维护：
-
-- `skills/md2wechat/`：面向 Claude Code / Codex / OpenCode 的 coding-agent skill
-- [WorkBuddy 指南](WORKBUDDY.md)：在 WorkBuddy 中安装 Skill、配置 CLI 并安全完成首次转换与草稿创建
-- [Obsidian / Claudian 指南](OBSIDIAN.md)：在 Obsidian 的 Claudian 插件里使用 `md2wechat`
-- `platforms/openclaw/md2wechat/`：面向 OpenClaw / ClawHub 的专用 skill 包
-- [OpenClaw 指南](OPENCLAW.md)：OpenClaw 安装、验证与配置说明
+**如何判断接入成功？** 在 Agent 实际运行的环境中执行 `md2wechat capabilities --json`，确认能读取命令列表。Skill 提供操作指引，CLI 需要单独安装。使用 DSH 插件时，还要在会话中打开文章并生成预览。
 
 ## 入门
 

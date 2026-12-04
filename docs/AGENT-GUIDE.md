@@ -2,6 +2,8 @@
 
 本文档为 AI Agent 提供操作 md2wechat CLI 的完整指引，涵盖所有典型场景的命令序列。
 
+[Agent 支持矩阵](README.md#agent-支持矩阵)列出了各宿主的接入方式。使用 [DeepSeek Harness 插件](DSH.md) 时，在文章面板审阅并保存草稿，避免再用 CLI 重复提交。
+
 > **阅读对象**：Claude Code、OpenClaw、Copilot CLI 等 AI 代理（Agent），以及希望理解 Agent 决策流程的用户。
 
 ---
