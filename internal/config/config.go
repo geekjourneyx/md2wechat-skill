@@ -231,6 +231,16 @@ func applyImageProviderDefaults(cfg *Config) {
 		if cfg.ImageSize == "" {
 			cfg.ImageSize = "1024x1024"
 		}
+	case "yir":
+		if cfg.ImageAPIBase == "" {
+			cfg.ImageAPIBase = "https://gateway.yir.ai/v1"
+		}
+		if cfg.ImageModel == "" {
+			cfg.ImageModel = "alibaba/z-image-turbo"
+		}
+		if cfg.ImageSize == "" {
+			cfg.ImageSize = "1024x1024"
+		}
 	case "atlascloud", "atlas-cloud", "atlas":
 		if cfg.ImageAPIBase == "" {
 			cfg.ImageAPIBase = "https://api.atlascloud.ai/api/v1/model"
