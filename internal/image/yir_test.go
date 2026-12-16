@@ -125,3 +125,16 @@ func TestYirConfigAndCancellation(t *testing.T) {
 		t.Fatal("zero width")
 	}
 }
+
+func TestYirImageLocations(t *testing.T) {
+	for _, raw := range []string{yirTestURL, "https://media.example.org/output.png"} {
+		if !validYirImageURL(raw) {
+			t.Fatalf("rejected %s", raw)
+		}
+	}
+	for _, raw := range []string{"https://127.0.0.1/img", "http://example.com/img", "https://user@example.org/img", "file:///tmp/foo", "https://localhost/img"} {
+		if validYirImageURL(raw) {
+			t.Fatalf("accepted %s", raw)
+		}
+	}
+}

@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -67,10 +68,10 @@ type yirResponse struct {
 }
 
 var (
-	yirAmount  = regexp.MustCompile(`^[0-9]+(\.[0-9]+)?$`)
-	yirJobID   = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
-	yirStorage = regexp.MustCompile(`^[a-f0-9]{32}\.r2\.cloudflarestorage\.com$`)
-	errYirPoll = errors.New("Yir 暂时无法读取任务状态")
+	yirAmount = regexp.MustCompile(`^[0-9]+(\.[0-9]+)?$`)
+	yirJobID  = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
+
+	errYirPoll = errors.New("[Yir] 暂时无法读取任务状态")
 )
 
 func (p *YirProvider) request(ctx context.Context, path string, payload map[string]any, idempotency string) (yirResponse, error) {
@@ -105,20 +106,20 @@ func (p *YirProvider) request(ctx context.Context, path string, payload map[stri
 		if method == http.MethodGet {
 			return reply, errYirPoll
 		}
-		return reply, errors.New("Yir 请求未确认，请在重试前核对任务记录")
+		return reply, errors.New("[Yir] 请求未确认，请在重试前核对任务记录")
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if method == http.MethodGet && (resp.StatusCode == 429 || resp.StatusCode >= 500) {
 		return reply, errYirPoll
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return reply, fmt.Errorf("Yir 请求失败（HTTP %d）", resp.StatusCode)
+		return reply, fmt.Errorf("[Yir] 请求失败（HTTP %d）", resp.StatusCode)
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&reply); err != nil {
 		if method == http.MethodGet {
 			return reply, errYirPoll
 		}
-		return reply, errors.New("Yir 响应无效，请在重试前核对任务记录")
+		return reply, errors.New("[Yir] 响应无效，请在重试前核对任务记录")
 	}
 	return reply, nil
 }
@@ -130,7 +131,7 @@ func yirAspectRatio(size string) (string, error) {
 	}
 	w, h, err := parseSize(strings.ReplaceAll(size, ":", "x"))
 	if err != nil || w <= 0 || h <= 0 {
-		return "", errors.New("Yir 尺寸应为宽x高或宽:高")
+		return "", errors.New("[Yir] 尺寸应为宽x高或宽:高")
 	}
 	a, b := w, h
 	for b != 0 {
@@ -156,7 +157,7 @@ func (p *YirProvider) Generate(ctx context.Context, prompt string) (*GenerateRes
 		return nil, err
 	}
 	if !quote.Supply.Available || !yirAmount.MatchString(quote.Primary.Amount) {
-		return nil, errors.New("Yir 暂无可用报价，请检查模型和比例")
+		return nil, errors.New("[Yir] 暂无可用报价，请检查模型和比例")
 	}
 	payload["max_cost"] = quote.Primary.Amount
 	job, err := p.request(ctx, "/images/generations", payload, rand.Text())
@@ -164,7 +165,7 @@ func (p *YirProvider) Generate(ctx context.Context, prompt string) (*GenerateRes
 		return nil, err
 	}
 	if !yirJobID.MatchString(job.ID) {
-		return nil, errors.New("Yir 任务 ID 无效，请先核对任务记录")
+		return nil, errors.New("[Yir] 任务 ID 无效，请先核对任务记录")
 	}
 	path := "/jobs/" + job.ID
 	for job.Status == "queued" || job.Status == "running" || job.Status == "delivering" {
@@ -190,17 +191,26 @@ func (p *YirProvider) Generate(ctx context.Context, prompt string) (*GenerateRes
 		return nil, &GenerateError{Provider: p.Name(), Code: code, Message: "Yir 未返回可用图片", Hint: "请先在 Yir 核对任务状态"}
 	}
 	file := job.Result.Files[0]
-	u, err := url.Parse(file.URL)
-	if err != nil || u.Scheme != "https" || u.User != nil || !yirStorage.MatchString(u.Host) || !strings.HasPrefix(file.MediaType, "image/") {
-		return nil, errors.New("Yir 图片地址或类型无效")
+	if !validYirImageURL(file.URL) || !strings.HasPrefix(file.MediaType, "image/") {
+		return nil, errors.New("[Yir] 图片地址或类型无效")
 	}
 	return &GenerateResult{URL: file.URL, Model: p.model, Size: p.size}, nil
+}
+
+// 结果可来自签名 R2 链接或自定义域名。实际下载时由 remotefile 校验并绑定公网地址，逐跳检查重定向。
+func validYirImageURL(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" || u.User != nil || u.Fragment != "" {
+		return false
+	}
+	host := strings.TrimSuffix(strings.ToLower(u.Hostname()), ".")
+	return strings.Contains(host, ".") && !strings.HasSuffix(host, ".localhost") && net.ParseIP(host) == nil
 }
 
 func downloadYirImage(ctx context.Context, rawURL string) (string, error) {
 	result, err := remotefile.Download(ctx, rawURL, remotefile.Options{MaxBytes: 32 << 20, Timeout: 60 * time.Second})
 	if err != nil {
-		return "", errors.New("Yir 图片下载失败，请检查链接有效期及 32 MiB 大小限制")
+		return "", errors.New("[Yir] 图片下载失败，请检查链接有效期及 32 MiB 大小限制")
 	}
 	return result.Path, nil
 }
