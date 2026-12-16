@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/geekjourneyx/md2wechat-skill/internal/config"
 	"go.uber.org/zap"
@@ -249,7 +250,6 @@ func (p *Processor) generateAndUploadWithGenerator(prompt string, generate func(
 		return nil, fmt.Errorf("generate image: provider returned no result")
 	}
 	p.log.Info("image generated",
-		zap.String("url", result.URL),
 		zap.String("provider", result.Model),
 		zap.String("size", result.Size))
 	if result.URL == "" {
@@ -257,7 +257,12 @@ func (p *Processor) generateAndUploadWithGenerator(prompt string, generate func(
 	}
 
 	// 下载生成的图片
-	tmpPath, err := p.download(result.URL)
+	var tmpPath string
+	if strings.EqualFold(strings.TrimSpace(p.cfg.ImageProvider), "yir") {
+		tmpPath, err = downloadYirImage(ctx, result.URL)
+	} else {
+		tmpPath, err = p.download(result.URL)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("download generated image: %w", err)
 	}
