@@ -868,11 +868,11 @@ md2wechat config show --format json
 
 ### DeepSeek Harness 装了 md2wechat，为什么没有文章面板？
 
-安装 CLI 后，还需在当前 DSH 配置中安装并启用 dsh-md2wechat 插件。检查宿主和网页客户端版本，重启后从文章卡片打开编辑器。见 [DSH 安装与排查](DSH.md)。
+安装 CLI 后，还需在当前 DSH 配置中安装并启用 dsh-md2wechat 插件。DSH `0.3.0-rc.3` 和 `0.3.0-rc.4` 需从适配源码安装，发布页的 rc.7 包仅适用于已验证的 0.2 版本。确认宿主和网页客户端版本一致，重启后从文章卡片打开编辑器。见 [DSH 安装与排查](DSH.md)。
 
 ### 只想导出 HTML，需要微信公众号凭据吗？
 
-用 DSH 插件导出已审阅的 HTML，只需配置排版服务的 API Key。上传微信素材或保存公众号草稿时才需要微信凭据。见 [DSH 凭据配置](DSH.md#配置凭据)。
+插件复用 md2wechat 全局配置和启动 DSH 的用户环境。导出已审阅的 HTML，只需配置排版服务的 API Key。上传微信素材或保存公众号草稿时才需要微信凭据。见 [DSH 凭据配置](DSH.md#配置凭据)。
 
 ### 我的 Agent 应该安装哪个 Skill？
 
