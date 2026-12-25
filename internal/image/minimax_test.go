@@ -469,6 +469,28 @@ func TestUnknownProviderHintListsMiniMax(t *testing.T) {
 	}
 }
 
+func TestMiniMaxH3SizeLimits(t *testing.T) {
+	for _, size := range []string{"auto", "1:3", "300:100", "1024x640", "5000x4000"} {
+		if !validMiniMaxH3Size(size) {
+			t.Errorf("rejected valid size %q", size)
+		}
+	}
+	for _, size := range []string{"2K", "0:0", "301:200", "1:4", "1:2:3", "1024x639", "5001x4000", "4000x1000", "4294967296x4294967296"} {
+		t.Run(size, func(t *testing.T) {
+			p := newTestMiniMaxProvider(t, &config.Config{
+				ImageAPIKey: "image-key", ImageModel: miniMaxH3Highspeed, ImageSize: size,
+			}, func(*http.Request) (*http.Response, error) {
+				t.Fatal("invalid size reached MiniMax")
+				return nil, nil
+			})
+			_, err := p.Generate(context.Background(), "prompt")
+			if got := miniMaxGenerateError(t, err).Code; got != "invalid_size" {
+				t.Fatalf("got %q, want invalid_size", got)
+			}
+		})
+	}
+}
+
 func TestMiniMaxH3RequestPolicy(t *testing.T) {
 	provider, err := NewMiniMaxProvider(&config.Config{ImageAPIKey: "image-key", ImageModel: miniMaxH3Image})
 	if err != nil {

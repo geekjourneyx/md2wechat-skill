@@ -26,7 +26,7 @@
 接入有疑问？关注公众号「**极客杰尼**」，发消息「**API咨询**」；也可以直接发邮件到 [skrphper@gmail.com](mailto:skrphper@gmail.com)。[查看联系方式与二维码](#联系我)
 
 > [!TIP]
-> **v3.9.0 新增火山方舟 Seedream 5.5 和 5.0 Flash。** 运行 `md2wechat providers show volcengine --json` 查看模型，用 `generate_image --model` 显式选择；默认仍为 5.0 Pro。[模型配置](docs/IMAGE_PROVISIONERS.md#volcengine-ark) · [版本化安装](docs/INSTALL.md)
+> **v3.10.0 新增 MiniMax H3 标准版和高速版文生图。** 可按宽高比或指定像素生成图片。默认模型仍为 `image-01`。[模型配置](docs/IMAGE_PROVISIONERS.md#minimax) · [版本化安装](docs/INSTALL.md)
 
 ---
 
@@ -84,7 +84,7 @@ md2wechat 把公众号发布流程拆成一组可验证的 CLI 命令：
 直接使用 CLI 时，先安装并检查配置。
 
 ```bash
-npm install -g @geekjourneyx/md2wechat@3.9.0
+npm install -g @geekjourneyx/md2wechat@3.10.0
 md2wechat version --json
 md2wechat config init --json
 md2wechat config validate --json
@@ -222,6 +222,12 @@ md2wechat generate_infographic --article article.md --preset infographic-claude-
 完整 preset 清单、用途和默认画幅以 `prompts list/show --json` 为准，文档只保留代表性示例。
 
 支持 Volcengine、ModelScope、OpenRouter、OpenAI、Gemini、MiniMax、Atlas Cloud 等服务。配置见 [docs/IMAGE_PROVISIONERS.md](docs/IMAGE_PROVISIONERS.md)。
+
+配置好 MiniMax 后，可指定 H3 模型和宽高比生成配图：
+
+```bash
+md2wechat generate_image "午后窗台上的橘猫" --model MiniMax-H3-Image --size 16:9
+```
 
 需要在生成结果中保持同一人物形象时，可以用 MiniMax 的主体参考（图生图）：
 

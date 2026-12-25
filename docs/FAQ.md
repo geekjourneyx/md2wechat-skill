@@ -49,19 +49,19 @@ brew install geekjourneyx/tap/md2wechat
 如果你已经有稳定可用的 Node/npm 环境，也可以：
 
 ```bash
-npm install -g @geekjourneyx/md2wechat@3.9.0
+npm install -g @geekjourneyx/md2wechat@3.10.0
 ```
 
 如果你已经有稳定可用的 Go 环境，也可以：
 
 ```bash
-go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.9.0
+go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.10.0
 ```
 
 如果以上都不适合，再走固定版本安装脚本：
 
 ```bash
-curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.9.0/install.sh | bash
+curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.10.0/install.sh | bash
 ```
 
 安装脚本默认会把 CLI 放到：
@@ -80,7 +80,7 @@ md2wechat version --json
 
 ---
 
-### Q1.1：`npm install -g @geekjourneyx/md2wechat@3.9.0` 提示 `npmmirror` tarball `404`
+### Q1.1：`npm install -g @geekjourneyx/md2wechat@3.10.0` 提示 `npmmirror` tarball `404`
 
 这通常不是包没发布，而是你的 npm 当前走的是：
 
@@ -99,7 +99,7 @@ npm config get registry
 如果输出是 `https://registry.npmmirror.com/`，直接改用官方源安装：
 
 ```bash
-npm install -g @geekjourneyx/md2wechat@3.9.0 --registry=https://registry.npmjs.org/
+npm install -g @geekjourneyx/md2wechat@3.10.0 --registry=https://registry.npmjs.org/
 ```
 
 如果你想把默认源切回官方 npm：
@@ -145,20 +145,20 @@ md2wechat skills read md2wechat --json
 推荐先安装 CLI，再安装 skill：
 
 ```bash
-npm install -g @geekjourneyx/md2wechat@3.9.0
+npm install -g @geekjourneyx/md2wechat@3.10.0
 npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 ```
 
 如果你已经有 Go 环境，再把第一步改成：
 
 ```bash
-go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.9.0
+go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.10.0
 ```
 
 如果以上都不适合，再把第一步改成：
 
 ```bash
-curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.9.0/install.sh | bash
+curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.10.0/install.sh | bash
 ```
 
 如果你懒得自己操作，也可以直接把下面的话发给 Claude Code / Codex / OpenCode：
@@ -167,8 +167,8 @@ curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.
 请先安装 md2wechat CLI，再安装 md2wechat skill，并验证版本和能力发现都正常。
 执行：
 1. 如果我是 mac 用户，先运行：brew install geekjourneyx/tap/md2wechat
-2. 如果我已经有稳定可用的 Go 环境，也可以改成：go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.9.0
-3. 如果以上两种都不适合，再运行：curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.9.0/install.sh | bash
+2. 如果我已经有稳定可用的 Go 环境，也可以改成：go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.10.0
+3. 如果以上两种都不适合，再运行：curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.10.0/install.sh | bash
 4. 运行：npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 5. 如果我是通过 install.sh 安装的，再执行：export PATH="$HOME/.local/bin:$PATH"
 6. md2wechat version --json
@@ -182,7 +182,7 @@ curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.
 ```text
 请帮我安装 OpenClaw 版 md2wechat，并验证 skill 和 CLI 都可用。
 执行：
-1. npm install -g @geekjourneyx/md2wechat@3.9.0
+1. npm install -g @geekjourneyx/md2wechat@3.10.0
 2. openclaw skills install @geekjourneyx/md2wechat
 3. openclaw skills info md2wechat
 4. md2wechat version --json
@@ -205,7 +205,7 @@ npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 如果你更习惯 npm，也可以把第一步改成：
 
 ```bash
-npm install -g @geekjourneyx/md2wechat@3.9.0
+npm install -g @geekjourneyx/md2wechat@3.10.0
 md2wechat version --json
 npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 ```
@@ -213,7 +213,7 @@ npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 如果你已经有 Go 环境，再改成：
 
 ```bash
-go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.9.0
+go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.10.0
 md2wechat version --json
 npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 ```
@@ -221,7 +221,7 @@ npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 如果以上都不适合，再改成：
 
 ```bash
-curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.9.0/install.sh | bash
+curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.10.0/install.sh | bash
 export PATH="$HOME/.local/bin:$PATH"
 md2wechat version --json
 npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
@@ -595,7 +595,9 @@ md2wechat config show --format json
 
 如果是 Volcengine 返回 `ModelNotOpen`，去 [豆包大模型](https://www.volcengine.com/product/doubao) 点击“控制台” -> “开通管理”，勾选 `Seedream` 模型完成开通，再重试。
 
-如果是 MiniMax，错误信息里会带上上游 `base_resp.status_code`：`1004` / `2049` 是 API Key 问题，`1002` 是限流，`1008` 是余额不足，`1026` 是提示词命中内容安全策略，`2013` 是参数错误。全球站与国内站的 `image_base_url` 不同，分别是 `https://api.minimax.io` 和 `https://api.minimaxi.com`。
+MiniMax H3 国内站使用 `https://api.minimax.cn`，全球站使用 `https://api.minimax.io`。遇到 `invalid_size` 时，请将 `2K` 改成 `16:9` 或 `2720x1536` 等[有效尺寸](IMAGE_PROVISIONERS.md#h3-尺寸)。
+
+如果是 MiniMax image-01 系列，错误信息里会带上上游 `base_resp.status_code`：`1004` / `2049` 是 API Key 问题，`1002` 是限流，`1008` 是余额不足，`1026` 是提示词命中内容安全策略，`2013` 是参数错误。全球站与国内站的 `image_base_url` 不同，分别是 `https://api.minimax.io` 和 `https://api.minimaxi.com`。
 
 MiniMax status code `1027` indicates that generated output was blocked by content safety policy and maps to `safety_blocked`.
 
@@ -637,7 +639,7 @@ md2wechat generate_image "保持同一人物形象的秋日封面" \
 注意事项：
 
 - 只有 `minimax` provider 支持 `--subject-reference`，其他 provider 会立即返回 `CONFIG_INVALID`，不会发起生成请求
-- 只有 `image-01` 支持该参数，`image-01-live` 会被直接拒绝
+- 只有 `image-01` 支持该参数，`image-01-live` 和两个 H3 模型都会被直接拒绝
 - 参考图必须是可公开访问的 `http://` 或 `https://` 图片 URL，当前不支持内联 data URL 和本地路径
 - 建议使用单人正脸照片，格式 `JPG` / `JPEG` / `PNG`
 - 可以和 `--size`、`--model` 组合使用

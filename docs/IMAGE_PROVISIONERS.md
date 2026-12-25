@@ -38,9 +38,8 @@ image:
 
 ### MiniMax
 
-MiniMax 提供 `image-01` 系列图片生成能力，并且是当前唯一支持主体参考（subject reference / 图生图）的 provider。
+MiniMax 支持 H3 文生图和 `image-01` 系列。需要主体参考时请使用 `image-01`。
 
-如果省略 `image_base_url` / `IMAGE_API_BASE`，默认使用全球站 `https://api.minimax.io`；国内站请显式配置 `https://api.minimaxi.com`。
 如果省略 `image_model` / `IMAGE_MODEL`，默认值是 `image-01`；如果省略 `image_size` / `IMAGE_SIZE`，默认值是 `1:1`。
 #### 配置示例
 
@@ -63,14 +62,15 @@ export IMAGE_MODEL="image-01"
 export IMAGE_SIZE="1:1"
 ```
 
-#### 区域 endpoint
+#### 区域地址
 
 | 区域 | Base URL |
 |------|----------|
 | 全球站（默认） | `https://api.minimax.io` |
-| 国内站 | `https://api.minimaxi.com` |
+| 国内站（image-01 系列） | `https://api.minimaxi.com` |
+| 国内站（H3） | `https://api.minimax.cn` |
 
-请求路径为 `POST /v1/image_generation`，鉴权方式为 `Authorization: Bearer <IMAGE_API_KEY>`。
+H3 使用 `POST /v1/images/generations`，image-01 系列使用 `POST /v1/image_generation`，鉴权方式为 `Authorization: Bearer <IMAGE_API_KEY>`。
 
 #### 支持的模型
 
@@ -78,21 +78,24 @@ export IMAGE_SIZE="1:1"
 |------|------|--------------|
 | `image-01` | MiniMax 图片模型（默认） | 是 |
 | `image-01-live` | MiniMax live 图片模型 | 否 |
-| `MiniMax-H3-Image` | H3 text-to-image generation | No |
-| `MiniMax-H3-Image-Highspeed` | High-speed H3 text-to-image generation | No |
+| `MiniMax-H3-Image` | H3 标准版文生图 | 否 |
+| `MiniMax-H3-Image-Highspeed` | H3 高速版文生图 | 否 |
 
-For H3, set `IMAGE_PROVIDER=minimax` and select a model with
-`md2wechat generate_image "A cat on a windowsill" --model MiniMax-H3-Image`.
-The provider sends one URL-format image request to `POST /v1/images/generations`.
-Use `IMAGE_API_BASE=https://api.minimax.io` for global keys, or
-`https://api.minimax.cn` for China keys. Pass an aspect ratio such as `16:9`
-or exact dimensions such as `2720x1536` with `--size`. H3 waits up to ten minutes
-and does not resend the request automatically. A disconnected request may still
-complete and incur a charge. See the [global API reference](https://platform.minimax.io/docs/api-reference/image-generation-h3-generations)
-or the [China API reference](https://platform.minimax.cn/docs/api-reference/image-generation-h3-generations).
+#### H3 尺寸
 
+配置好 MiniMax 后，可指定 H3 模型和宽高比生成配图：
 
-#### 支持的尺寸
+```bash
+md2wechat generate_image "午后窗台上的橘猫" --model MiniMax-H3-Image --size 16:9
+```
+
+- 宽高比写成 `16:9`，两侧均为 1 到 300 的整数。指定像素时写成 `2720x1536`，总像素数须在 655,360 到 20,000,000 之间。两种写法的宽高比均须在 1:3 到 3:1 之间，含边界。
+- 也可传 `--size auto` 让模型选择。单独传 `2K` 等无效尺寸会在本地被拦截。
+- 每次请求一张图，最多等待 10 分钟。连接中断后服务端仍可能完成生成并计费，请先查看生成记录再重试。
+
+详见 [全球站说明](https://platform.minimax.io/docs/api-reference/image-generation-h3-generations) 和 [国内站说明](https://platform.minimax.cn/docs/api-reference/image-generation-h3-generations)。
+
+#### image-01 系列尺寸
 
 `image_size` 既可以是宽高比，也可以是 `宽x高` 形式：
 
@@ -104,7 +107,7 @@ or the [China API reference](https://platform.minimax.cn/docs/api-reference/imag
 补充说明：
 
 - 使用 `宽x高` 时不再发送 `aspect_ratio`，两者不会同时出现
-- `image_size` 写成无法解析的值（例如 `2K`）会直接返回 `invalid_size`，不会发出请求
+- `image_size` 写成无法解析的值（例如 `widthxheight`）会直接返回 `invalid_size`，不会发出请求
 
 #### 主体参考（图生图）
 

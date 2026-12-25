@@ -107,6 +107,25 @@ func (p *MiniMaxProvider) validateSubjectReference(subjectReference string) (str
 	return reference, nil
 }
 
+func validMiniMaxH3Size(size string) bool {
+	if size == "auto" {
+		return true
+	}
+	left, right, ratio := strings.Cut(size, ":")
+	if !ratio {
+		left, right, _ = strings.Cut(size, "x")
+	}
+	w, errW := strconv.ParseUint(left, 10, 32)
+	h, errH := strconv.ParseUint(right, 10, 32)
+	if errW != nil || errH != nil || w == 0 || h == 0 || w > 3*h || h > 3*w {
+		return false
+	}
+	if ratio {
+		return w <= 300 && h <= 300
+	}
+	return w*h >= 655360 && w*h <= 20000000
+}
+
 func (p *MiniMaxProvider) generate(ctx context.Context, prompt, subjectReference string) (*GenerateResult, error) {
 	payload := map[string]any{
 		"model": p.model, "prompt": prompt,
@@ -114,6 +133,9 @@ func (p *MiniMaxProvider) generate(ctx context.Context, prompt, subjectReference
 	}
 	path := miniMaxImagePath
 	if isMiniMaxH3(p.model) {
+		if !validMiniMaxH3Size(p.size) {
+			return nil, &GenerateError{Provider: p.Name(), Code: "invalid_size", Message: "invalid H3 size: use auto, a ratio such as 16:9 or dimensions such as 2720x1536 (1:3 to 3:1, 655360 to 20000000 pixels)"}
+		}
 		path = "/v1/images/generations"
 		if strings.Contains(p.size, ":") {
 			payload["aspect_ratio"] = p.size

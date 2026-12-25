@@ -20,7 +20,7 @@
 已有 CLI 可从版本检查开始。插件启动时会检查 CLI 的 v1 JSON 协议和必需命令。
 
 ```sh
-npm install -g @geekjourneyx/md2wechat@3.9.0
+npm install -g @geekjourneyx/md2wechat@3.10.0
 md2wechat version --json
 md2wechat capabilities --json
 ```

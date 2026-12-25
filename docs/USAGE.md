@@ -29,13 +29,13 @@ npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
 如果你已经有稳定可用的 Go 环境，也可以把第一步改成：
 
 ```bash
-go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.9.0
+go install github.com/geekjourneyx/md2wechat-skill/cmd/md2wechat@v3.10.0
 ```
 
 如果以上都不适合，再改成固定版本安装脚本：
 
 ```bash
-curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.9.0/install.sh | bash
+curl -fsSL https://github.com/geekjourneyx/md2wechat-skill/releases/download/v3.10.0/install.sh | bash
 export PATH="$HOME/.local/bin:$PATH"
 md2wechat skills read md2wechat --json
 npx skills add https://github.com/geekjourneyx/md2wechat-skill --skill md2wechat
@@ -288,6 +288,9 @@ md2wechat generate_image --preset cover-hero --article article.md
 
 # 单次覆盖图片模型
 md2wechat generate_image --preset cover-hero --article article.md --model gemini-3-pro-image-preview
+
+# 已配置 MiniMax 时，使用 H3 高速版文生图
+md2wechat generate_image "午后窗台上的橘猫" --model MiniMax-H3-Image-Highspeed --size 16:9
 
 # 用人像参考图保持同一人物形象（仅 minimax provider 的 image-01 支持）
 md2wechat generate_image "保持同一人物形象的秋日封面" \

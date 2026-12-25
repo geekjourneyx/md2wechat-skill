@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-25
+
+### Added
+- Generate images from text with `MiniMax-H3-Image` or `MiniMax-H3-Image-Highspeed`. Choose either model with `generate_image --model` and specify a ratio such as `16:9` or dimensions such as `2720x1536`. MiniMax still defaults to `image-01`, the only model with subject references. [#37](https://github.com/geekjourneyx/md2wechat-skill/pull/37)
+- H3 checks dimensions and ratios before sending a request, waits up to ten minutes and avoids resending a billable request on redirect.
+
+### Documentation
+- Added the [DeepSeek Harness guide](docs/DSH.md) and an overview of supported agents. [#40](https://github.com/geekjourneyx/md2wechat-skill/pull/40)
+
 ## [3.9.0] - 2026-11-27
 
 ### Added

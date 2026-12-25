@@ -387,10 +387,7 @@ image:
 
 `minimax` 的默认值为 `image_base_url=https://api.minimax.io`（国内站为 `https://api.minimaxi.com`）、`image_model=image-01`、`image_size=1:1`。它也是当前唯一支持 `--subject-reference` 主体参考的 provider，且只有 `image-01` 支持该参数。详见 [图片生成服务配置](IMAGE_PROVISIONERS.md)。
 
-For H3 generation, set `api.image_model` to `MiniMax-H3-Image` or
-`MiniMax-H3-Image-Highspeed`. Use `api.image_base_url: https://api.minimax.cn`
-with a China H3 key; the default base URL accepts global H3 keys.
-
+使用 H3 文生图时，将 `api.image_model` 设为 `MiniMax-H3-Image` 或 `MiniMax-H3-Image-Highspeed`。国内站 H3 密钥需搭配 `api.image_base_url: https://api.minimax.cn`，全球站沿用默认地址。
 
 ### 图片处理配置
 
