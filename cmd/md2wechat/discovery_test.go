@@ -1617,3 +1617,16 @@ func TestSeedreamDiscoveryPreservesDefault(t *testing.T) {
 	}
 	t.Fatal("volcengine missing from discovery")
 }
+
+func TestYirDiscovery(t *testing.T) {
+	views, err := buildProviderViews()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range views {
+		if p.Name == "yir" && p.SupportsSize && p.DefaultModel == "alibaba/z-image-turbo" && p.DefaultBaseURL == "https://gateway.yir.ai/v1" {
+			return
+		}
+	}
+	t.Fatal("Yir missing from image provider discovery")
+}

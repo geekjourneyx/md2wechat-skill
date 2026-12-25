@@ -90,6 +90,13 @@ var providerRegistry = []ProviderMeta{
 		SupportsSize: true,
 	},
 	{
+		Name: "yir", Description: "Yir asynchronous text-to-image generation",
+		RequiredConfig: []string{"IMAGE_API_KEY"}, OptionalConfig: []string{"IMAGE_MODEL", "IMAGE_SIZE"},
+		DefaultBaseURL: "https://gateway.yir.ai/v1", DefaultModel: "alibaba/z-image-turbo",
+		SupportedModels: []ProviderModelMeta{{Name: "alibaba/z-image-turbo", Description: "Z-Image Turbo", Default: true}},
+		SupportsSize:    true,
+	},
+	{
 		Name:           "atlascloud",
 		Aliases:        []string{"atlas-cloud", "atlas"},
 		Description:    "Atlas Cloud asynchronous image generation provider",
@@ -367,6 +374,8 @@ func NewProvider(cfg *config.Config) (Provider, error) {
 			return nil, err
 		}
 		return NewMiniMaxProvider(cfg)
+	case "yir":
+		return NewYirProvider(cfg)
 	case "atlascloud", "atlas-cloud", "atlas":
 		if err := validateAtlasCloudConfig(cfg); err != nil {
 			return nil, err
@@ -406,7 +415,7 @@ func NewProvider(cfg *config.Config) (Provider, error) {
 		return nil, &config.ConfigError{
 			Field:   "ImageProvider",
 			Message: fmt.Sprintf("未知的图片服务提供者: %s", cfg.ImageProvider),
-			Hint:    "支持的提供者: openai, minimax, atlascloud (或 atlas-cloud/atlas), tuzi, modelscope (或 ms), openrouter (或 or), gemini (或 google), volcengine (或 volc)",
+			Hint:    "支持的提供者: openai, minimax, yir, atlascloud (或 atlas-cloud/atlas), tuzi, modelscope (或 ms), openrouter (或 or), gemini (或 google), volcengine (或 volc)",
 		}
 	}
 }

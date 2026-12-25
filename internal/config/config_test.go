@@ -771,3 +771,11 @@ func writeTempConfig(t *testing.T, content string) string {
 	}
 	return path
 }
+
+func TestYirDefaults(t *testing.T) {
+	cfg := &Config{ImageProvider: "yir"}
+	applyImageProviderDefaults(cfg)
+	if cfg.ImageAPIBase != "https://gateway.yir.ai/v1" || cfg.ImageModel != "alibaba/z-image-turbo" || cfg.ImageSize != "1024x1024" {
+		t.Fatal("invalid Yir defaults")
+	}
+}

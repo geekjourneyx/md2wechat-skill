@@ -18,7 +18,7 @@ md2wechat 支持多种图片生成服务，可以在 Markdown 中使用 AI 生�
 
 ```yaml
 api:
-  # 图片服务提供者: openai, minimax, atlascloud, tuzi, modelscope, openrouter, gemini, volcengine
+  # 图片服务提供者: openai, minimax, yir, atlascloud, tuzi, modelscope, openrouter, gemini, volcengine
   image_provider: "tuzi"
 
   # API 配置
@@ -129,6 +129,12 @@ md2wechat generate_image "保持同一人物形象的秋日封面" \
 
 - https://platform.minimax.io/docs/api-reference/api-overview
 - https://platform.minimaxi.com/docs/api-reference/api-overview
+
+### Yir
+
+设置 `IMAGE_PROVIDER=yir`，将 [Yir 网关 Key](https://yir.ai/docs) 放在 `IMAGE_API_KEY`。默认模型为 `alibaba/z-image-turbo`，可用 `IMAGE_MODEL` 指定其他文生图模型。网关固定为 `https://gateway.yir.ai/v1`，切换提供者时请清除旧的 `IMAGE_API_BASE`。
+
+`IMAGE_SIZE` 只指定构图比例，例如 `1024x1024` 对应 `1:1`，也可直接写 `16:9`，实际像素由模型决定。生成前先报价，以报价作为任务费用上限。提交后最多等待约三分钟，超时或中断不代表任务取消，重新执行前请到 Yir 核对。结果链接有时效，下载上限为 32 MiB。
 
 ### Atlas Cloud
 
@@ -639,7 +645,7 @@ md2wechat convert article.md --preview
 ### Q: 提示 "参数配置有误" 怎么办？
 
 **A:** 请检查：
-1. `image_provider` 是否为 `openai`、`minimax`、`atlascloud`（或 `atlas-cloud` / `atlas`）、`tuzi`、`modelscope`、`openrouter`、`gemini` 或 `volcengine`
+1. `image_provider` 是否为 `openai`、`minimax`、`yir`、`atlascloud`（或 `atlas-cloud` / `atlas`）、`tuzi`、`modelscope`、`openrouter`、`gemini` 或 `volcengine`
 2. `image_model` 是否在支持的模型列表中
 3. `image_size` 是否在支持的尺寸列表中
 4. **ModelScope 只支持 `WIDTHxHEIGHT`**
